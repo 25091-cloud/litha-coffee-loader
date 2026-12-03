@@ -33,6 +33,11 @@ const EXIT = 280;
 /** Message rotation period (ms). */
 const ROTATE = 2800;
 const COLOR_VARS: Record<string, string> = {
+  brand: 'brand',
+  brandDark: 'brand-dark',
+  brandLight: 'brand-light',
+  brandTint: 'brand-tint',
+  ring: 'ring',
   accent: 'accent',
   background: 'bg',
   text: 'text',
@@ -369,8 +374,7 @@ export class LithaCoffeeLoader {
     this.texts = { ...LOCALES[loc], ...o.texts };
     if (!v || !host) return;
     const c = v.r.classList;
-    c.toggle('dk', o.theme === 'dark');
-    c.toggle('au', o.theme !== 'dark' && o.theme !== 'light');
+    c.toggle('dk', o.theme === 'dark' || (o.theme !== 'light' && !!window.matchMedia?.('(prefers-color-scheme: dark)').matches));
     c.toggle('sm', o.size === 'sm');
     c.toggle('lg', o.size === 'lg');
     c.toggle('np', !o.showPercent);
@@ -381,6 +385,7 @@ export class LithaCoffeeLoader {
     v.b.textContent = this.texts.close;
     v.x.setAttribute('aria-label', this.texts.close);
     v.t.textContent = this.s === 'ready' ? this.texts.ready : this.texts.title;
+    v.tg.textContent = this.texts.tagline;
     const colors = (o.colors || {}) as Record<string, string | undefined>;
     for (const k in COLOR_VARS) {
       const val = colors[k];
@@ -402,7 +407,10 @@ export class LithaCoffeeLoader {
     const v = this.v!;
     const ready = this.s === 'ready';
     v.f.style.transform = `scaleX(${ready ? 1 : level})`;
-    const pc = ready ? 100 : Math.min(99, Math.floor(level * 100));
+    // Crema gold turns Litha green as the cup fills.
+    const g = ready ? 1 : Math.max(0, (level - 0.45) / 0.55);
+    v.g.style.opacity = String(Math.round(g * g * (3 - 2 * g) * 100) / 100);
+    const pc = ready ? 100 : Math.min(99, Math.round(level * 100));
     if (pc !== this.pct) {
       this.pct = pc;
       v.p.textContent = this.fmt!.format(pc / 100);
@@ -427,7 +435,7 @@ export class LithaCoffeeLoader {
     v.r.classList.remove('ind');
     v.c.removeAttribute('aria-busy');
     v.t.textContent = this.texts.ready;
-    v.a.textContent = this.texts.ready + ' ';
+    v.a.textContent = `${this.texts.ready} — ${this.texts.tagline}. `;
     this.say(this.texts.enjoy);
     this.frame(1);
     this.a!.ready();

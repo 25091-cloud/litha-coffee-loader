@@ -1,6 +1,7 @@
 import { CSS } from './styles';
 import { machineSVG } from './scene/machine';
 import { glassSVG, type DrinkPalette } from './scene/glass';
+import { logo } from './scene/logo';
 import type { Drink, LoaderOptions, LocaleOption, Size, Theme } from './types';
 
 export const TAG = 'litha-coffee-loader';
@@ -17,7 +18,11 @@ export interface View {
   t: HTMLElement;
   bar: HTMLElement;
   f: HTMLElement;
+  /** Green layer of the bar (opacity grows as it completes). */
+  g: HTMLElement;
   p: HTMLElement;
+  /** Brand tagline (shown when ready). */
+  tg: HTMLElement;
   /** Visible rotating message. */
   m: HTMLElement;
   /** Screen-reader-only part of the live region. */
@@ -34,10 +39,10 @@ export function buildView(host: HTMLElement, pal: DrinkPalette): View {
   sr.innerHTML =
     `<style>${CSS}</style><div class="r"><div class="bk" part="backdrop"></div><div class="w">` +
     '<div class="c" part="card" role="dialog" aria-modal="true" aria-labelledby="t" aria-describedby="m" tabindex="-1">' +
+    `<div class="hd" part="header"><svg class="lo" viewBox="0 0 100 100" aria-hidden="true">${logo(undefined, undefined, 1)}</svg>` +
+    '<div><h2 id="t" part="title"></h2><p class="tg" part="tagline"></p></div><button class="x" type="button" part="dismiss">×</button></div>' +
     `<div class="sg" part="stage" dir="ltr"><svg viewBox="0 0 240 250" role="img">${machineSVG()}${glassSVG(pal)}</svg></div>` +
-    '<button class="x" type="button" part="dismiss">×</button>' +
-    '<h2 id="t" part="title"></h2>' +
-    '<div class="row"><div class="bar" part="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-labelledby="t"><div class="f"></div></div><span class="p" part="percent" aria-hidden="true"></span></div>' +
+    '<div class="row"><div class="bar" part="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-labelledby="t"><div class="f"><i></i></div></div><span class="p" part="percent" aria-hidden="true"></span></div>' +
     '<p class="m" id="m" part="message" aria-live="polite"><span class="vh"></span><span></span></p>' +
     '<button class="b" type="button" part="close"></button>' +
     '</div></div></div>';
@@ -48,10 +53,12 @@ export function buildView(host: HTMLElement, pal: DrinkPalette): View {
     r: $('.r'),
     bk: $('.bk'),
     c: $('.c'),
-    svg: $<SVGSVGElement>('svg'),
+    svg: $<SVGSVGElement>('.sg svg'),
     t: $('h2'),
+    tg: $('.tg'),
     bar: $('.bar'),
     f: $('.f'),
+    g: $('.f i'),
     p: $('.p'),
     a: live[0] as HTMLElement,
     m: live[1] as HTMLElement,

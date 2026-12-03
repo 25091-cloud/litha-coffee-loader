@@ -16,7 +16,7 @@
     "animation"
   ],
   "license": "MIT",
-  "author": "Litha Coffee Loader contributors",
+  "author": "Team Siraj",
   "type": "module",
   "main": "./dist/litha-coffee-loader.umd.cjs",
   "module": "./dist/litha-coffee-loader.js",

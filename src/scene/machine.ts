@@ -1,4 +1,15 @@
 import { lg, n, rg } from './svg';
+import { logo } from './logo';
+
+/** Gradient stop that follows a CSS variable (theming), with a fallback colour. */
+const vs = (o: number, v: string, c: string) => `<stop offset="${o}" style="stop-color:var(--lcl-${v},${c})"/>`;
+const B = 'brand';
+const BD = 'brand-dark';
+const BL = 'brand-light';
+const G0 = '#005c35';
+const G1 = '#00472a';
+const G2 = '#1e7a4f';
+const fillVar = (v: string, c: string) => `style="fill:var(--lcl-${v},${c})"`;
 
 // Gauge geometry (shared with the animator for the needle).
 export const GX = 64;
@@ -20,11 +31,11 @@ function gauge(): string {
     `<circle cx="${GX}" cy="${GY}" r="17.6" fill="url(#ch)"/>` +
     `<circle cx="${GX}" cy="${GY}" r="15.4" fill="#1b1d20"/>` +
     `<circle cx="${GX}" cy="${GY}" r="14.6" fill="url(#gf)"/>` +
-    `<path d="${arc(12.8, 0, 50)}" stroke="#c8913a" stroke-width="2" fill="none" opacity=".75"/>` +
+    `<path d="${arc(12.8, 0, 50)}" style="stroke:var(--lcl-brand-light,#1e7a4f)" stroke-width="2" fill="none" opacity=".85"/>` +
     `<path d="${arc(12.8, 67, 135)}" stroke="#b3261e" stroke-width="2" fill="none" opacity=".8"/>` +
     `<path d="${ticks}" stroke="#2b2b2b" stroke-width=".6"/>` +
     `<text x="${GX}" y="${GY + 8.5}" font-size="3.6" text-anchor="middle" fill="#6b5f50" letter-spacing=".4">BAR</text>` +
-    `<g id="nd"><path d="M${GX - 0.9} ${GY + 3}L${GX} ${GY - 12.2}L${GX + 0.9} ${GY + 3}Z" fill="#b3261e"/></g>` +
+    `<g id="nd"><path d="M${GX - 1} ${GY + 3.4}L${GX} ${GY - 12.4}L${GX + 1} ${GY + 3.4}Z" fill="#26292d"/><path d="M${GX - 0.62} ${GY - 6}L${GX} ${GY - 12.4}L${GX + 0.62} ${GY - 6}Z" ${fillVar(BL, G2)}/></g>` +
     `<circle cx="${GX}" cy="${GY}" r="2.3" fill="url(#ch)"/>` +
     // glass cover reflection
     `<path d="M${GX - 11} ${GY - 3}A12 12 0 0 1 ${GX + 4} ${GY - 11.6}A14 14 0 0 0 ${GX - 11} ${GY - 3}Z" fill="#fff" opacity=".55"/>`
@@ -40,11 +51,9 @@ function trayGrille(): string {
   return `<path d="${d}" stroke="#0c0d0e" stroke-width="1.7" opacity=".7"/><path d="${d}" stroke="#fff" stroke-width=".4" opacity=".22" transform="translate(1.1 0)"/>`;
 }
 
-/** Static machine: defs + body. Dynamic parts carry ids: #nd needle, #ld/#lg LED, #sp light sweep. */
+/** Static machine: defs + body. Dynamic parts carry ids: #nd needle, #ld/#lg LED, #sp light sweep.
+ *  Green accents read the --lcl-brand* variables, so they follow theming. */
 export function machineSVG(): string {
-  const brand =
-    '<tspan font-weight="700">LITHA</tspan> ESPRESSO';
-  const font = `font-family="Didot,'Bodoni 72','Bodoni MT',Georgia,'Times New Roman',serif" font-size="9.2" letter-spacing="3.1" text-anchor="middle"`;
   return (
     '<defs>' +
     lg('m', '0:#4f555c,.04:#9aa1a8,.14:#e3e7ea,.3:#bfc5cb,.47:#eceff2,.6:#fbfcfd,.76:#c3c9cf,.92:#868d95,1:#4a5057') +
@@ -60,6 +69,8 @@ export function machineSVG(): string {
     rg('la', '0:#ffcf7a:.95,.35:#ffa63d:.45,1:#ff8a1f:0') +
     rg('lgr', '0:#a6ffc8:.95,.35:#3ddc84:.45,1:#16a34a:0') +
     rg('fs', '0:#000:.42,1:#000:0') +
+    `<linearGradient id="gp">${vs(0, BD, G1)}${vs(0.3, BL, G2)}${vs(0.62, B, G0)}${vs(1, BD, G1)}</linearGradient>` +
+    `<linearGradient id="gq">${vs(0, BD, G1)}${vs(0.38, B, G0)}${vs(0.7, BL, G2)}${vs(1, BD, G1)}</linearGradient>` +
     '<clipPath id="bc"><rect x="24" y="18" width="192" height="214" rx="14"/></clipPath>' +
     '<clipPath id="tc"><path d="M46 216H194L204 226H36Z"/></clipPath>' +
     '</defs>' +
@@ -70,16 +81,20 @@ export function machineSVG(): string {
     '<rect x="34" y="9" width="172" height="10" rx="3.5" fill="url(#ch)"/><rect x="34" y="9" width="172" height="10" rx="3.5" fill="url(#cv)"/>' +
     // body
     '<rect x="24" y="18" width="192" height="214" rx="14" fill="url(#m)"/>' +
+    // Litha-green lacquered side panels
+    '<g clip-path="url(#bc)"><rect x="24" y="18" width="15" height="214" fill="url(#gp)"/><rect x="201" y="18" width="15" height="214" fill="url(#gq)"/>' +
+    '<path d="M39 18V232M201 18V232" stroke="#000" stroke-opacity=".35" stroke-width=".8"/><path d="M39.7 18V232M201.7 18V232" stroke="#fff" stroke-opacity=".5" stroke-width=".5"/>' +
+    '<path d="M29.5 26V224M206 26V224" stroke="#fff" stroke-opacity=".22" stroke-width="1.6" stroke-linecap="round"/></g>' +
     '<rect x="24" y="18" width="192" height="214" rx="14" fill="url(#mv)"/>' +
     '<rect x="24.5" y="18.5" width="191" height="213" rx="13.5" fill="none" stroke="#000" stroke-opacity=".28"/>' +
     '<path d="M30 21.5H210" stroke="#fff" stroke-opacity=".8" stroke-width=".8"/>' +
-    // engraved brand
-    `<text x="121.5" y="38.7" ${font} fill="#fff" fill-opacity=".75">${brand}</text>` +
-    `<text x="121.5" y="38" ${font} fill="#2b3036">${brand}</text>` +
-    '<path d="M32 47.5H208" stroke="#000" stroke-opacity=".16"/><path d="M32 48.3H208" stroke="#fff" stroke-opacity=".55" stroke-width=".6"/>' +
+    // Litha Espresso badge in a chrome bezel
+    '<circle cx="120" cy="33" r="14.8" fill="url(#ch)"/><circle cx="120" cy="33" r="13.4" fill="#0c1a12" opacity=".5"/>' +
+    `<g transform="translate(107.1 20.1) scale(.258)">${logo(undefined, undefined, 1)}</g>` +
+    '<path d="M110 24.5A13 13 0 0 1 128 23" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/>' +
     gauge() +
     // LED + rocker switch
-    '<circle cx="176" cy="62" r="5" fill="url(#ch)"/><circle cx="176" cy="62" r="3.4" fill="#2a1a0c"/>' +
+    `<circle cx="176" cy="62" r="5.6" fill="url(#ch)"/><circle cx="176" cy="62" r="4.7" ${fillVar(B, G0)}/><circle cx="176" cy="62" r="3.5" fill="#1a1410"/>` +
     '<circle id="lg" cx="176" cy="62" r="13" fill="url(#la)"/><circle id="lgg" cx="176" cy="62" r="13" fill="url(#lgr)" opacity="0"/>' +
     '<circle id="ld" cx="176" cy="62" r="2.6" fill="#ffb347"/><circle cx="175.2" cy="61.2" r=".9" fill="#fff" opacity=".8"/>' +
     '<rect x="171" y="74" width="10" height="15" rx="2.5" fill="#141516"/><rect x="172.3" y="75.2" width="7.4" height="7.2" rx="1.6" fill="url(#bk)"/>' +
@@ -88,7 +103,7 @@ export function machineSVG(): string {
     '<rect x="48" y="96" width="144" height="128" rx="9" fill="url(#rh)"/>' +
     '<path d="M50 223.4H190" stroke="#fff" stroke-opacity=".35" stroke-width=".7"/>' +
     // steam wand
-    '<circle cx="40" cy="99" r="4.2" fill="url(#ch)"/><rect x="38.4" y="100" width="3.2" height="74" rx="1.6" fill="url(#ch)"/><rect x="37.6" y="171" width="4.8" height="6" rx="1.2" fill="url(#ch)"/>' +
+    '<circle cx="44" cy="99" r="4" fill="url(#ch)"/><rect x="42.4" y="100" width="3.2" height="74" rx="1.6" fill="url(#ch)"/><rect x="41.6" y="171" width="4.8" height="6" rx="1.2" fill="url(#ch)"/>' +
     // group head
     '<rect x="97" y="50" width="46" height="9" rx="2" fill="url(#ch)"/>' +
     '<path d="M101 59H139L135.5 85H104.5Z" fill="url(#ch)"/><path d="M101 59H139L135.5 85H104.5Z" fill="url(#cv)" opacity=".6"/>' +
@@ -107,6 +122,7 @@ export function machineSVG(): string {
     `<g clip-path="url(#tc)">${trayGrille()}</g>` +
     '<rect x="36" y="226" width="168" height="12" rx="2.4" fill="url(#m)"/><rect x="36" y="226" width="168" height="12" rx="2.4" fill="url(#mv)"/>' +
     '<path d="M37 226.4H203" stroke="#fff" stroke-opacity=".85" stroke-width=".7"/>' +
+    `<rect x="36" y="233.4" width="168" height="3.2" ${fillVar(B, G0)}/><path d="M36 233.6H204" stroke="#fff" stroke-opacity=".3" stroke-width=".5"/>` +
     // light sweep (idle life)
     '<g clip-path="url(#bc)" opacity=".55"><rect id="sp" x="-40" y="0" width="34" height="250" fill="url(#sw)" transform="translate(-60)"/></g>'
   );

@@ -82,11 +82,11 @@ export function glassSVG(p: DrinkPalette): string {
     lg('sh', '0:#000:.6,.1:#000:.18,.28:#fff:.09,.4:#fff:0,.72:#000:.06,.92:#000:.3,1:#000:.62') +
     `<linearGradient id="st"><stop id="t0" offset="0"/><stop id="t1" offset=".38"/><stop id="t2" offset="1"/></linearGradient>` +
     lg('sk', '0:#fff:0,.12:#fff:.75,.6:#fff:.28,1:#fff:0', 1) +
-    lg('vg', '0:#fff:0,.35:#fff:.7,.7:#fff:.35,1:#fff:0', 1) +
+    lg('vg', '0:#fff:0,.3:#fff:.8,.65:#fff:.42,1:#fff:0', 1) +
     rg('ts', '0:#000:.7,.6:#000:.25,1:#000:0') +
     rg('ca', '0:#e7a55c:.7,1:#e7a55c:0') +
     rg('gl', '0:#ffd58f:.5,.5:#ffb54d:.16,1:#ffb54d:0') +
-    '<filter id="bl" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter>' +
+    '<filter id="bl" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur stdDeviation="1.7"/></filter>' +
     '</defs>' +
     // ready glow, tray shadow, caustic
     `<ellipse id="rg" cx="${CX}" cy="176" rx="62" ry="58" fill="url(#gl)" opacity="0"/>` +
@@ -121,6 +121,6 @@ export function glassSVG(p: DrinkPalette): string {
     '<path d="M89.5 137A30.5 4.6 0 0 0 150.5 137" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".6"/>' +
     // steam
     '<g id="sm" filter="url(#bl)" opacity="0" fill="none" stroke="url(#vg)" stroke-linecap="round">' +
-    '<path id="v0" stroke-width="3.2"/><path id="v1" stroke-width="4"/><path id="v2" stroke-width="3"/></g>'
+    '<path id="v0" stroke-width="4.6"/><path id="v1" stroke-width="5.6"/><path id="v2" stroke-width="4.2"/></g>'
   );
 }

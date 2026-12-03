@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => {
       lib: umd
         ? { entry: 'src/umd.ts', name: 'LithaCoffeeLoader', formats: ['umd'], fileName: () => 'litha-coffee-loader.umd.cjs' }
         : { entry: 'src/index.ts', formats: ['es'], fileName: () => 'litha-coffee-loader.js' },
-      rollupOptions: umd ? { output: { exports: 'default' } } : {},
+      rollupOptions: { output: umd ? { exports: 'default', minify: true } : { minify: true } },
     },
     test: {
       environment: 'happy-dom',

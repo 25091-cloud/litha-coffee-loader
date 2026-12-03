@@ -14,7 +14,17 @@ export type LoaderState = 'idle' | 'waiting' | 'open' | 'ready' | 'closing' | 'd
 
 /** Colour overrides. UI colours map to the `--lcl-*` CSS custom properties. */
 export interface LoaderColors {
-  /** Progress bar / button accent (`--lcl-accent`). */
+  /** Litha green: buttons, focus ring, logo, machine accents, end of the bar (`--lcl-brand`, default `#005C35`). */
+  brand?: string;
+  /** Hover / pressed state (`--lcl-brand-dark`, default `#00472A`). */
+  brandDark?: string;
+  /** Lighter green: start of the bar's green, dark-theme buttons (`--lcl-brand-light`, default `#1E7A4F`). */
+  brandLight?: string;
+  /** Pale green tint: dismiss button, ready halo (`--lcl-brand-tint`, default `#E6F0EB`). */
+  brandTint?: string;
+  /** Focus ring colour (`--lcl-ring`; defaults to brand in light theme, `#4CB383` in dark). */
+  ring?: string;
+  /** Gold in the middle of the progress bar (`--lcl-accent`, default `#C9973F`). */
   accent?: string;
   /** Card background (`--lcl-bg`). */
   background?: string;
@@ -42,6 +52,8 @@ export interface LoaderTexts {
   ready: string;
   /** Line shown under the bar once ready. */
   enjoy: string;
+  /** Brand tagline shown under the ready title. */
+  tagline: string;
   /** Close button label. */
   close: string;
   /** Message shown once the glass is nearly full. */

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Litha Coffee Loader — faites couler le café, pas les performances</title>
+  <meta name="description" content="Un composant JavaScript de chargement : une machine Litha Espresso remplit un verre de café au rythme de votre chargement. Zéro dépendance, moins de 15 Ko." />
+  <meta name="theme-color" content="#140d0a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 9h16l-2 17H9z' fill='%23d9a35a'/%3E%3Cpath d='M8 14h14l-1 11H9z' fill='%233b1d0e'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./demo.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="top">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8h18l-2.4 18.5a2 2 0 0 1-2 1.5h-9.2a2 2 0 0 1-2-1.5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.6 15h14.8l-1.6 11H10.2z" fill="currentColor"/></svg>
+      <span>Litha <b>Coffee Loader</b></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#scenarios">Scénarios</a>
+      <a href="#playground">Playground</a>
+      <a href="#install">Installation</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="eyebrow">Nuit de l'Info 2026 · Défi Litha Coffee Loading</p>
+      <h1>Faites couler le café,<br /><em>pas les performances.</em></h1>
+      <p class="lead">
+        Un loader en modale où une machine <strong>Litha Espresso</strong> remplit un verre double paroi
+        au rythme exact de votre chargement. Tout est dessiné en SVG, sans image ni dépendance,
+        dans un composant de moins de 15&nbsp;Ko.
+      </p>
+      <div class="cta">
+        <button class="btn primary" id="order">Commander un café ☕</button>
+        <a class="btn ghost" href="#playground">Personnaliser</a>
+      </div>
+      <ul class="chips" aria-label="Points clés">
+        <li><b id="size">&lt; 15 Ko</b> min+gzip</li>
+        <li><b>0</b> dépendance</li>
+        <li><b>Shadow DOM</b> encapsulé</li>
+        <li><b>fr · en · ar</b> + RTL</li>
+        <li><b>a11y</b> &amp; reduced motion</li>
+      </ul>
+    </section>
+
+    <section class="values" aria-label="Les engagements Litha">
+      <div><span aria-hidden="true">🔥</span>Torréfié au feu de bois</div>
+      <div><span aria-hidden="true">⛵</span>Transporté à la voile</div>
+      <div><span aria-hidden="true">🤝</span>Juste prix aux producteurs</div>
+      <div><span aria-hidden="true">🌱</span>Emballages biosourcés</div>
+    </section>
+
+    <section id="scenarios" class="block">
+      <h2>Des scénarios réalistes</h2>
+      <p class="sub">Chaque bouton lance un vrai cas d'usage. Le niveau du verre suit exactement la progression, lissé par un ressort critique : il ne redescend jamais et n'est plein qu'une fois le chargement terminé.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>API simulée <small>3 s</small></h3>
+          <p>Une requête qui renvoie sa progression par paliers irréguliers via <code>setProgress()</code>.</p>
+          <button class="btn" data-run="api">Lancer</button>
+        </article>
+        <article class="card">
+          <h3>Vrai téléchargement <small>4 Mo</small></h3>
+          <p>Progression réelle des octets reçus (<code>ReadableStream</code> + <code>Content-Length</code>) avec <code>LithaCoffeeLoader.fetch()</code>.</p>
+          <label class="check"><input type="checkbox" id="throttle" checked /> Brider à ~1,5 Mo/s (sinon trop rapide en local)</label>
+          <button class="btn" data-run="download">Télécharger</button>
+          <output id="download-out" class="out"></output>
+        </article>
+        <article class="card">
+          <h3>Requêtes en parallèle <small>×5</small></h3>
+          <p><code>track([...])</code> : la progression vaut le nombre de promesses réglées sur le total.</p>
+          <button class="btn" data-run="parallel">Lancer</button>
+        </article>
+        <article class="card">
+          <h3>Chargement rapide <small>80 ms</small></h3>
+          <p>Anti-flicker : sous le <code>showDelay</code> (150 ms) la modale n'apparaît jamais. Une fois visible, elle reste au moins <code>minDuration</code>.</p>
+          <button class="btn" data-run="fast">Lancer</button>
+          <output id="fast-out" class="out"></output>
+        </article>
+        <article class="card">
+          <h3>Étapes manuelles</h3>
+          <p>Pilotez la machine avec une télécommande : <kbd>+</kbd> ajoute 10 %, <kbd>Entrée</kbd> termine.</p>
+          <button class="btn" data-run="manual">Ouvrir</button>
+        </article>
+        <article class="card">
+          <h3>Mode indéterminé</h3>
+          <p>Aucune progression connue : le niveau monte vite puis ralentit vers ~90 % et ne finit qu'au <code>complete()</code>.</p>
+          <button class="btn" data-run="indeterminate">Lancer</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="playground" class="block">
+      <h2>Playground</h2>
+      <p class="sub">Réglez les options, lancez, puis copiez le code généré.</p>
+      <div class="play">
+        <form id="pg" class="controls" onsubmit="return false">
+          <div class="field"><label for="pg-locale">Langue</label>
+            <select id="pg-locale" name="locale"><option value="fr">Français</option><option value="en">English</option><option value="ar">العربية (RTL)</option><option value="auto">auto (navigateur)</option></select></div>
+          <div class="field"><label for="pg-theme">Thème</label>
+            <select id="pg-theme" name="theme"><option value="auto">auto</option><option value="light">clair</option><option value="dark">sombre</option></select></div>
+          <div class="field"><label for="pg-drink">Boisson</label>
+            <select id="pg-drink" name="drink"><option value="espresso">espresso</option><option value="latte">latte</option><option value="cappuccino">cappuccino</option></select></div>
+          <div class="field"><label for="pg-size">Taille</label>
+            <select id="pg-size" name="size"><option value="md">md</option><option value="sm">sm</option><option value="lg">lg</option></select></div>
+          <fieldset class="colors">
+            <legend>Couleurs</legend>
+            <label><input type="color" name="accent" value="#b87a2e" /> accent</label>
+            <label><input type="color" name="crema" value="#c58a4c" /> crema</label>
+            <label><input type="color" name="coffee" value="#2b1408" /> café</label>
+            <label><input type="color" name="background" value="#fbf6ef" /> fond</label>
+            <label><input type="color" name="text" value="#2a1b13" /> texte</label>
+            <button type="button" class="link" id="pg-reset">Réinitialiser</button>
+          </fieldset>
+          <fieldset class="flags">
+            <legend>Comportement</legend>
+            <label class="check"><input type="checkbox" name="showPercent" checked /> showPercent</label>
+            <label class="check"><input type="checkbox" name="messages" checked /> messages</label>
+            <label class="check"><input type="checkbox" name="dismissible" /> dismissible</label>
+            <label class="check"><input type="checkbox" name="closeOnComplete" /> closeOnComplete</label>
+          </fieldset>
+          <div class="field"><label for="pg-duration">Durée simulée : <output id="pg-duration-out">4 s</output></label>
+            <input id="pg-duration" name="duration" type="range" min="1" max="12" value="4" /></div>
+          <button class="btn primary" id="pg-run" type="button">Lancer le loader ☕</button>
+        </form>
+        <div class="code">
+          <div class="code-head"><span>main.js</span><button class="link" id="pg-copy" type="button">Copier</button></div>
+          <pre><code id="pg-code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="block">
+      <h2>Installation</h2>
+      <div class="two">
+        <div>
+          <h3>npm</h3>
+          <pre><code>npm install litha-coffee-loader</code></pre>
+          <h3>CDN</h3>
+          <pre><code>&lt;script src="https://unpkg.com/litha-coffee-loader"&gt;&lt;/script&gt;
+&lt;!-- ou https://cdn.jsdelivr.net/npm/litha-coffee-loader --&gt;
+&lt;script&gt;
+  const loader = new LithaCoffeeLoader({ locale: 'fr' });
+  loader.show();
+&lt;/script&gt;</code></pre>
+          <h3>Custom element</h3>
+          <pre><code>&lt;litha-coffee-loader open progress="40" locale="en"&gt;&lt;/litha-coffee-loader&gt;</code></pre>
+        </div>
+        <div>
+          <div class="tabs" role="tablist" aria-label="Intégrations">
+            <button role="tab" aria-selected="true" aria-controls="tab-vanilla" id="t-vanilla">Vanilla</button>
+            <button role="tab" aria-selected="false" aria-controls="tab-react" id="t-react" tabindex="-1">React</button>
+            <button role="tab" aria-selected="false" aria-controls="tab-vue" id="t-vue" tabindex="-1">Vue</button>
+          </div>
+          <pre role="tabpanel" id="tab-vanilla" aria-labelledby="t-vanilla"><code>import { LithaCoffeeLoader } from 'litha-coffee-loader';
+
+// Progression réelle d'un téléchargement
+const res = await LithaCoffeeLoader.fetch('/api/menu.json');
+const menu = await res.json();
+
+// Plusieurs promesses : progression = réglées / total
+const [user, cart] = await LithaCoffeeLoader.track([
+  fetch('/api/user').then((r) =&gt; r.json()),
+  fetch('/api/cart').then((r) =&gt; r.json()),
+]);</code></pre>
+          <pre role="tabpanel" id="tab-react" aria-labelledby="t-react" hidden><code>import { useEffect, useRef } from 'react';
+import { LithaCoffeeLoader } from 'litha-coffee-loader';
+
+export function useCoffeeLoader(loading, progress, options) {
+  const ref = useRef(null);
+  useEffect(() =&gt; {
+    ref.current = new LithaCoffeeLoader({ closeOnComplete: true, ...options });
+    return () =&gt; ref.current.destroy();
+  }, []);
+  useEffect(() =&gt; {
+    if (loading) ref.current.show();
+    else ref.current.complete();
+  }, [loading]);
+  useEffect(() =&gt; {
+    if (progress != null) ref.current.setProgress(progress);
+  }, [progress]);
+}</code></pre>
+          <pre role="tabpanel" id="tab-vue" aria-labelledby="t-vue" hidden><code>&lt;script setup&gt;
+import { onBeforeUnmount, watch } from 'vue';
+import { LithaCoffeeLoader } from 'litha-coffee-loader';
+
+const props = defineProps({ loading: Boolean, progress: Number });
+const loader = new LithaCoffeeLoader({ locale: 'fr', closeOnComplete: true });
+
+watch(() =&gt; props.loading, (on) =&gt; (on ? loader.show() : loader.complete()), { immediate: true });
+watch(() =&gt; props.progress, (p) =&gt; p != null &amp;&amp; loader.setProgress(p));
+onBeforeUnmount(() =&gt; loader.destroy());
+&lt;/script&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="remote" id="remote" hidden>
+    <span>Télécommande</span>
+    <button class="btn" id="r-plus" type="button">+10 %</button>
+    <button class="btn primary" id="r-done" type="button">Terminer</button>
+  </div>
+
+  <footer class="foot">
+    <p>Réalisé pour le défi <strong>« Litha Coffee Loading – Faites couler le café, pas les performances ! »</strong> de la <strong>Nuit de l'Info 2026</strong>, proposé par <strong>Litha Espresso Chartres</strong> (Cafés-in Chartres, Le Coudray).</p>
+    <p class="muted">Démo non officielle · Licence MIT · Aucune image : tout est dessiné en SVG.</p>
+  </footer>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

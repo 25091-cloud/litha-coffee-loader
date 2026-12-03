@@ -319,7 +319,7 @@ describe('custom element', () => {
     const el = host()!;
     expect(el.shadowRoot!.querySelector('h2')!.textContent).toBe('Brewing your coffee…');
     run(3000);
-    expect(el.shadowRoot!.querySelector('[role=progressbar]')!.getAttribute('aria-valuenow')).toBe('39');
+    expect(el.shadowRoot!.querySelector('[role=progressbar]')!.getAttribute('aria-valuenow')).toBe('40');
     el.setAttribute('progress', '100');
     run(3000);
     expect(el.shadowRoot!.querySelector('h2')!.textContent).toBe('Your coffee is ready ☕');

@@ -295,11 +295,11 @@ export class Animator {
     this.set('sm', 'opacity', n(st * 0.9));
     if (st > 0) {
       for (let i = 0; i < 3; i++) {
-        const c = reduced ? 0.5 : (s * 0.3 + i * 0.33) % 1;
-        const x0 = CX + (i - 1) * 12 + (reduced ? 0 : Math.sin(s * 0.7 + i) * 1.5);
-        const y0 = TOP - 3 - c * 12;
-        const a = reduced ? 3 : 5 * Math.sin(s * 1.3 + i * 2);
-        this.set('v' + i, 'd', `M${n(x0)} ${n(y0)}C${n(x0 + a)} ${n(y0 - 11)} ${n(x0 - a)} ${n(y0 - 22)} ${n(x0 + a * 0.6)} ${n(y0 - 34)}`);
+        const c = reduced ? 0.5 : (s * 0.28 + i * 0.33) % 1;
+        const x0 = CX + (i - 1) * 13 + (reduced ? 0 : Math.sin(s * 0.7 + i) * 1.5);
+        const y0 = TOP - 1 - c * 10;
+        const a = reduced ? 3 : 5.5 * Math.sin(s * 1.3 + i * 2);
+        this.set('v' + i, 'd', `M${n(x0)} ${n(y0)}C${n(x0 + a)} ${n(y0 - 13)} ${n(x0 - a)} ${n(y0 - 26)} ${n(x0 + a * 0.6)} ${n(y0 - 40)}`);
         this.set('v' + i, 'opacity', n(reduced ? 0.7 : Math.sin(c * Math.PI)));
       }
     }
