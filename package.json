@@ -1,0 +1,58 @@
+{
+  "name": "litha-coffee-loader",
+  "version": "1.0.0",
+  "description": "A tiny, dependency-free loading modal where a Litha Espresso machine fills a glass of coffee as your app loads. Shadow DOM, i18n (fr/en/ar + RTL), themes, a11y.",
+  "keywords": [
+    "loader",
+    "loading",
+    "spinner",
+    "progress",
+    "modal",
+    "coffee",
+    "espresso",
+    "web-component",
+    "custom-element",
+    "svg",
+    "animation"
+  ],
+  "license": "MIT",
+  "author": "Litha Coffee Loader contributors",
+  "type": "module",
+  "main": "./dist/litha-coffee-loader.umd.cjs",
+  "module": "./dist/litha-coffee-loader.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/litha-coffee-loader.umd.cjs",
+  "jsdelivr": "./dist/litha-coffee-loader.umd.cjs",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/litha-coffee-loader.js",
+      "require": "./dist/litha-coffee-loader.umd.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "./dist/litha-coffee-loader.umd.cjs"
+  ],
+  "scripts": {
+    "dev": "vite --config vite.demo.config.ts",
+    "build": "vite build && vite build --mode umd && tsc -p tsconfig.build.json && node scripts/size.mjs",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "preview:demo": "vite preview --config vite.demo.config.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "size": "node scripts/size.mjs",
+    "shots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4",
+    "playwright": "^1.65.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
