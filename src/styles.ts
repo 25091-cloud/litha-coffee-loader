@@ -2,7 +2,7 @@
 // on `litha-coffee-loader { … }` in your CSS, or through the `colors` option).
 // Contrast (WCAG): light button #005C35/white 8.1:1, ring on cream 7.2:1;
 // dark button #1E7A4F/white 5.3:1, ring #4CB383 on #18120F 7:1.
-export const CSS = `
+export const CSS: string = `
 :host{all:initial;position:fixed;z-index:var(--lcl-z,2147483000)}
 .r{--br:var(--lcl-brand,#005c35);--bh:var(--lcl-brand-dark,#00472a);--bl:var(--lcl-brand-light,#1e7a4f);--ti:var(--lcl-brand-tint,#e6f0eb);--a:var(--lcl-accent,#c9973f);--cr:var(--lcl-crema,#c58a4c);--bg:var(--lcl-bg,#fff);--tx:var(--lcl-text,#2a1b13);--mu:var(--lcl-muted,#6b5444);--bd:var(--lcl-backdrop,rgba(20,24,18,.5));--tr:var(--lcl-track,#ece4d7);--st:var(--lcl-stage,radial-gradient(120% 95% at 50% 15%,#fffdf9 0,#f6f1e7 58%,#e9dfcf 100%));--bt:var(--br);--bth:var(--bh);--rg:var(--lcl-ring,var(--br));--tg:var(--br);--xb:var(--ti);--sh:0 12px 28px -8px #28190a42,0 40px 80px -24px #1e140a66;
 font:15px/1.45 var(--lcl-font,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",Tahoma,sans-serif);color:var(--tx)}
