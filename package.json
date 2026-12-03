@@ -46,7 +46,9 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "size": "node scripts/size.mjs",
-    "shots": "node scripts/screenshots.mjs"
+    "shots": "node scripts/screenshots.mjs",
+    "e2e": "node scripts/e2e-demo.mjs",
+    "logo": "node scripts/logo-preview.mjs"
   },
   "devDependencies": {
     "happy-dom": "^21.0.4",

@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Litha Coffee Loader — faites couler le café, pas les performances</title>
   <meta name="description" content="Un composant JavaScript de chargement : une machine Litha Espresso remplit un verre de café au rythme de votre chargement. Zéro dépendance, moins de 15 Ko." />
-  <meta name="theme-color" content="#140d0a" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 9h16l-2 17H9z' fill='%23d9a35a'/%3E%3Cpath d='M8 14h14l-1 11H9z' fill='%233b1d0e'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#005c35" />
+  <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='49' fill='%23005C35'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./demo.css" />
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
   <header class="top">
     <a class="brand" href="#">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8h18l-2.4 18.5a2 2 0 0 1-2 1.5h-9.2a2 2 0 0 1-2-1.5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.6 15h14.8l-1.6 11H10.2z" fill="currentColor"/></svg>
+      <span class="brand-logo" data-logo="1" aria-hidden="true"></span>
       <span>Litha <b>Coffee Loader</b></span>
     </a>
     <nav aria-label="Sections">
@@ -25,6 +25,7 @@
 
   <main id="main">
     <section class="hero">
+      <div>
       <p class="eyebrow">Nuit de l'Info 2026 · Défi Litha Coffee Loading</p>
       <h1>Faites couler le café,<br /><em>pas les performances.</em></h1>
       <p class="lead">
@@ -33,16 +34,18 @@
         dans un composant de moins de 15&nbsp;Ko.
       </p>
       <div class="cta">
-        <button class="btn primary" id="order">Commander un café ☕</button>
+        <button class="btn cream" id="order">Commander un café ☕</button>
         <a class="btn ghost" href="#playground">Personnaliser</a>
       </div>
       <ul class="chips" aria-label="Points clés">
-        <li><b id="size">&lt; 15 Ko</b> min+gzip</li>
+        <li><b id="size">≈ 14 Ko</b> min+gzip</li>
         <li><b>0</b> dépendance</li>
         <li><b>Shadow DOM</b> encapsulé</li>
         <li><b>fr · en · ar</b> + RTL</li>
         <li><b>a11y</b> &amp; reduced motion</li>
       </ul>
+      </div>
+      <div class="hero-logo" data-logo="0" role="img" aria-label="Logo Litha Espresso — Made with respect"></div>
     </section>
 
     <section class="values" aria-label="Les engagements Litha">
@@ -107,10 +110,11 @@
             <select id="pg-size" name="size"><option value="md">md</option><option value="sm">sm</option><option value="lg">lg</option></select></div>
           <fieldset class="colors">
             <legend>Couleurs</legend>
-            <label><input type="color" name="accent" value="#b87a2e" /> accent</label>
+            <label><input type="color" name="brand" value="#005c35" /> brand</label>
+            <label><input type="color" name="accent" value="#c9973f" /> accent</label>
             <label><input type="color" name="crema" value="#c58a4c" /> crema</label>
             <label><input type="color" name="coffee" value="#2b1408" /> café</label>
-            <label><input type="color" name="background" value="#fbf6ef" /> fond</label>
+            <label><input type="color" name="background" value="#ffffff" /> fond</label>
             <label><input type="color" name="text" value="#2a1b13" /> texte</label>
             <button type="button" class="link" id="pg-reset">Réinitialiser</button>
           </fieldset>
@@ -198,6 +202,8 @@ onBeforeUnmount(() =&gt; loader.destroy());
     </section>
   </main>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <div class="remote" id="remote" hidden>
     <span>Télécommande</span>
     <button class="btn" id="r-plus" type="button">+10 %</button>
@@ -205,8 +211,9 @@ onBeforeUnmount(() =&gt; loader.destroy());
   </div>
 
   <footer class="foot">
-    <p>Réalisé pour le défi <strong>« Litha Coffee Loading – Faites couler le café, pas les performances ! »</strong> de la <strong>Nuit de l'Info 2026</strong>, proposé par <strong>Litha Espresso Chartres</strong> (Cafés-in Chartres, Le Coudray).</p>
-    <p class="muted">Démo non officielle · Licence MIT · Aucune image : tout est dessiné en SVG.</p>
+    <p>Made by <strong class="siraj">Team Siraj</strong> for <strong>Nuit de l'Info 2026 × Litha Espresso</strong>.</p>
+    <p>Défi « Litha Coffee Loading – Faites couler le café, pas les performances ! » proposé par Litha Espresso Chartres (Cafés-in Chartres, Le Coudray).</p>
+    <p class="muted">Projet étudiant non officiel · Licence MIT © 2026 Team Siraj · Aucune image : tout est dessiné en SVG.</p>
   </footer>
   <script type="module" src="./main.ts"></script>
 </body>

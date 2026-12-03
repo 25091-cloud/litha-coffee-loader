@@ -22,7 +22,7 @@ const width = +(args.width || 520);
 const extra = args.q ? '&' + args.q : '';
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width, height: +(args.height || 760) }, deviceScaleFactor: +(args.dpr || 2) });
+const page = await browser.newPage({ viewport: { width, height: +(args.height || 760) }, deviceScaleFactor: +(args.dpr || 2), reducedMotion: args.reduced ? 'reduce' : 'no-preference' });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
